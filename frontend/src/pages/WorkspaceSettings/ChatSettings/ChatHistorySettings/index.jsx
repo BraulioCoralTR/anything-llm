@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SafTextField  } from "@saffron/core-components/react";
 export default function ChatHistorySettings({ workspace, setHasChanges }) {
   const { t } = useTranslation();
   return (
@@ -13,7 +14,7 @@ export default function ChatHistorySettings({ workspace, setHasChanges }) {
           {t("chat.history.desc-end")}
         </p>
       </div>
-      <input
+      <SafTextField
         name="openAiHistory"
         type="number"
         min={1}
@@ -21,7 +22,6 @@ export default function ChatHistorySettings({ workspace, setHasChanges }) {
         step={1}
         onWheel={(e) => e.target.blur()}
         defaultValue={workspace?.openAiHistory ?? 20}
-        className="border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5"
         placeholder="20"
         required={true}
         autoComplete="off"

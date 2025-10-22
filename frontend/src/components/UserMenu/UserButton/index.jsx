@@ -4,7 +4,7 @@ import useUser from "@/hooks/useUser";
 import System from "@/models/system";
 import paths from "@/utils/paths";
 import { userFromStorage } from "@/utils/request";
-import { Person } from "@phosphor-icons/react";
+import { SafButton, SafIcon } from "@saffron/core-components/react";
 import { useEffect, useRef, useState } from "react";
 import AccountModal from "../AccountModal";
 import { AUTH_TIMESTAMP, AUTH_TOKEN, AUTH_USER } from "@/utils/constants";
@@ -57,14 +57,18 @@ export default function UserButton() {
   if (mode === null) return null;
   return (
     <div className="absolute top-3 right-4 md:top-9 md:right-10 w-fit h-fit z-40">
-      <button
+      <SafButton
         ref={buttonRef}
         onClick={() => setShowMenu(!showMenu)}
         type="button"
         className="uppercase transition-all duration-300 w-[35px] h-[35px] text-base font-semibold rounded-full flex items-center bg-theme-action-menu-bg hover:bg-theme-action-menu-item-hover justify-center text-white p-2 hover:border-slate-100 hover:border-opacity-50 border-transparent border"
       >
-        {mode === "multi" ? <UserDisplay /> : <Person size={14} />}
-      </button>
+        {mode === "multi" ? (
+          <UserDisplay />
+        ) : (
+          <SafIcon icon-name="user" appearance="solid" presentation="false" />
+        )}
+      </SafButton>
 
       {showMenu && (
         <div
@@ -73,12 +77,12 @@ export default function UserButton() {
         >
           <div className="flex flex-col gap-y-2">
             {mode === "multi" && !!user && (
-              <button
+              <SafButton
                 onClick={handleOpenAccountModal}
                 className="border-none text-white hover:bg-theme-action-menu-item-hover w-full text-left px-4 py-1.5 rounded-md"
               >
                 {t("profile_settings.account")}
-              </button>
+              </SafButton>
             )}
             <a
               href={supportEmail}
@@ -86,7 +90,7 @@ export default function UserButton() {
             >
               {t("profile_settings.support")}
             </a>
-            <button
+            <SafButton
               onClick={() => {
                 window.localStorage.removeItem(AUTH_USER);
                 window.localStorage.removeItem(AUTH_TOKEN);
@@ -97,7 +101,7 @@ export default function UserButton() {
               className="text-white hover:bg-theme-action-menu-item-hover w-full text-left px-4 py-1.5 rounded-md"
             >
               {t("profile_settings.signout")}
-            </button>
+            </SafButton>
           </div>
         </div>
       )}

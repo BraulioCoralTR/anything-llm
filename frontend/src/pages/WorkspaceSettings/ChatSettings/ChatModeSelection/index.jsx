@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SafButton, SafTextField  } from "@saffron/core-components/react";
 export default function ChatModeSelection({ workspace, setHasChanges }) {
   const [chatMode, setChatMode] = useState(workspace?.chatMode || "chat");
   const { t } = useTranslation();
@@ -14,28 +15,28 @@ export default function ChatModeSelection({ workspace, setHasChanges }) {
       <div className="flex flex-col gap-y-1 mt-2">
         <div className="w-fit flex gap-x-1 items-center p-1 rounded-lg bg-theme-settings-input-bg ">
           <input type="hidden" name="chatMode" value={chatMode} />
-          <button
+          <SafButton
             type="button"
+            appearance="secondary"
             disabled={chatMode === "chat"}
             onClick={() => {
               setChatMode("chat");
               setHasChanges(true);
             }}
-            className="transition-bg duration-200 px-6 py-1 text-md text-white/60 disabled:text-white bg-transparent disabled:bg-[#687280] rounded-md"
           >
             {t("chat.mode.chat.title")}
-          </button>
-          <button
+          </SafButton>
+          <SafButton
             type="button"
+            appearance="secondary"
             disabled={chatMode === "query"}
             onClick={() => {
               setChatMode("query");
               setHasChanges(true);
             }}
-            className="transition-bg duration-200 px-6 py-1 text-md text-white/60 disabled:text-white bg-transparent disabled:bg-[#687280] rounded-md"
           >
             {t("chat.mode.query.title")}
-          </button>
+          </SafButton>
         </div>
         <p className="text-sm text-white/60">
           {chatMode === "chat" ? (

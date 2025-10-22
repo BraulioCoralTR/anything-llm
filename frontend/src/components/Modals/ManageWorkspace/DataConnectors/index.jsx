@@ -1,5 +1,5 @@
 import ConnectorImages from "@/components/DataConnectorOption/media";
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { SafSearchField } from "@saffron/core-components/react";
 import { useTranslation } from "react-i18next";
 import GithubOptions from "./Connectors/Github";
 import GitlabOptions from "./Connectors/Gitlab";
@@ -70,15 +70,8 @@ export default function DataConnectors() {
     <div className="flex upload-modal -mt-10 relative min-h-[80vh] w-[70vw]">
       <div className="w-full p-4 top-0 z-20">
         <div className="w-full flex items-center sticky top-0 z-50">
-          <MagnifyingGlass
-            size={16}
-            weight="bold"
-            className="absolute left-4 z-30 text-white"
-          />
-          <input
-            type="text"
+          <SafSearchField
             placeholder={t("connectors.search-placeholder")}
-            className="border-none z-20 pl-10 h-[38px] rounded-full w-full px-4 py-1 text-sm border-2 border-slate-300/40 outline-none focus:outline-primary-button active:outline-primary-button outline-none placeholder:text-theme-settings-input-placeholder text-white bg-theme-settings-input-bg"
             autoComplete="off"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

@@ -4,6 +4,7 @@ import showToast from "@/utils/toast";
 import { useEffect, useState } from "react";
 import { Plus, X } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
+import { SafButton, SafTextField  } from "@saffron/core-components/react";
 
 export default function SuggestedChatMessages({ slug }) {
   const [suggestedMessages, setSuggestedMessages] = useState([]);
@@ -146,9 +147,8 @@ export default function SuggestedChatMessages({ slug }) {
             <label className="text-white text-sm font-semibold block mb-2">
               Heading
             </label>
-            <input
+            <SafTextField
               placeholder="Message heading"
-              className="border-none bg-theme-settings-input-bg text-white placeholder:text-white/20 text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block p-2.5 w-full"
               value={newMessage.heading}
               name="heading"
               onChange={onEditChange}
@@ -158,9 +158,8 @@ export default function SuggestedChatMessages({ slug }) {
             <label className="text-white text-sm font-semibold block mb-2">
               Message
             </label>
-            <input
+            <SafTextField
               placeholder="Message"
-              className="border-none bg-theme-settings-input-bg text-white placeholder:text-white/20 text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block p-2.5 w-full"
               value={newMessage.message}
               name="message"
               onChange={onEditChange}
@@ -181,13 +180,13 @@ export default function SuggestedChatMessages({ slug }) {
 
       {hasChanges && (
         <div className="flex justify-start py-6">
-          <button
+          <SafButton
+            appearance="secondary"
             type="button"
-            className="transition-all duration-300 border border-slate-200 px-4 py-2 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
             onClick={handleSaveSuggestedMessages}
           >
             {t("general.message.save")}
-          </button>
+          </SafButton>
         </div>
       )}
     </div>

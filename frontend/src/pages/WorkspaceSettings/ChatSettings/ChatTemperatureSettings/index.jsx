@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import {  SafNumberField  } from "@saffron/core-components/react";
 function recommendedSettings(provider = null) {
   switch (provider) {
     case "mistral":
@@ -30,14 +31,13 @@ export default function ChatTemperatureSettings({
           <i>{t("chat.temperature.hint")}</i>
         </p>
       </div>
-      <input
+      <SafNumberField
         name="openAiTemp"
         type="number"
         min={0.0}
         step={0.1}
         onWheel={(e) => e.target.blur()}
         defaultValue={workspace?.openAiTemp ?? defaults.temp}
-        className="border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5"
         placeholder="0.7"
         required={true}
         autoComplete="off"

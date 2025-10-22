@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import paths from "@/utils/paths";
 import Workspace from "@/models/workspace";
 import { useTranslation } from "react-i18next";
+import { SafCard } from "@saffron/core-components/react";
 
 export default function ExploreFeatures() {
   const { t } = useTranslation();
@@ -118,36 +119,34 @@ function FeatureCard({
   isNew,
 }) {
   return (
-    <div className="border border-theme-home-border rounded-lg py-4 px-5 flex flex-col justify-between gap-y-4">
-      <div className="flex flex-col gap-y-2">
-        <h2 className="text-theme-home-text font-semibold flex items-center gap-x-2">
-          {title}
-        </h2>
-        <p className="text-theme-home-text-secondary text-sm">{description}</p>
-      </div>
-      <div className="flex flex-col gap-y-[10px]">
-        <button
+    <saf-card
+      appearance="vertical"
+      heading-level="2"
+      image-bleed="true"
+      density="inherit"
+    >
+      <div slot="heading">{title}</div>
+
+      <p>{description}</p>
+
+      <div slot="controls">
+        <saf-button
+          appearance="primary"
+          layout="block"
           onClick={onPrimaryAction}
-          className="w-full h-[36px] border border-white/20 light:border-theme-home-button-secondary-border light:hover:border-theme-home-button-secondary-border-hover text-white rounded-lg text-theme-home-button-primary-text text-sm font-medium flex items-center justify-center gap-x-2.5 transition-all duration-200 light:hover:bg-transparent hover:bg-theme-home-button-secondary-hover hover:text-theme-home-button-secondary-hover-text"
         >
           {primaryAction}
-        </button>
+        </saf-button>
         {secondaryAction && (
-          <div className="relative w-full">
-            {isNew && (
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 px-2 font-semibold rounded-md text-[10px] text-theme-checklist-item-text bg-theme-checklist-item-bg light:bg-white/60">
-                New
-              </div>
-            )}
-            <button
-              onClick={onSecondaryAction}
-              className="w-full h-[36px] bg-theme-home-button-secondary rounded-lg text-theme-home-button-secondary-text text-sm font-medium flex items-center justify-center transition-all duration-200 hover:bg-theme-home-button-secondary-hover hover:text-theme-home-button-secondary-hover-text"
-            >
-              {secondaryAction}
-            </button>
-          </div>
+          <saf-button
+            appearance="secondary"
+            layout="block"
+            onClick={onSecondaryAction}
+          >
+            {secondaryAction}
+          </saf-button>
         )}
       </div>
-    </div>
+    </saf-card>
   );
 }

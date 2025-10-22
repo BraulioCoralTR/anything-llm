@@ -13,6 +13,7 @@ export default function GitlabOptions() {
   const [loading, setLoading] = useState(false);
   const [repo, setRepo] = useState(null);
   const [accessToken, setAccessToken] = useState(null);
+  
   const [ignores, setIgnores] = useState([]);
   const [settings, setSettings] = useState({
     repo: null,

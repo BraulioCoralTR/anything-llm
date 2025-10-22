@@ -1,4 +1,8 @@
-import { CloudArrowUp } from "@phosphor-icons/react";
+import {
+  SafButton,
+  SafIcon,
+  SafTextField,
+} from "@saffron/core-components/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import showToast from "../../../../../utils/toast";
@@ -92,7 +96,12 @@ export default function UploadFile({
         <input {...getInputProps()} />
         {ready === false ? (
           <div className="flex flex-col items-center justify-center h-full">
-            <CloudArrowUp className="w-8 h-8 text-white/80 light:invert" />
+            <SafIcon
+              icon-name="cloud-arrow-up"
+              appearance="solid"
+              presentation="false"
+              className="w-8 h-8 text-white/80 light:invert"
+            />
             <div className="text-white text-opacity-80 text-sm font-semibold py-1">
               {t("connectors.upload.processor-offline")}
             </div>
@@ -102,7 +111,12 @@ export default function UploadFile({
           </div>
         ) : files.length === 0 ? (
           <div className="flex flex-col items-center justify-center">
-            <CloudArrowUp className="w-8 h-8 text-white/80 light:invert" />
+            <SafIcon
+              icon-name="cloud-arrow-up"
+              appearance="solid"
+              presentation="false"
+              className="w-8 h-8 text-white/80 light:invert"
+            />
             <div className="text-white text-opacity-80 text-sm font-semibold py-1">
               {t("connectors.upload.click-upload")}
             </div>
@@ -134,23 +148,26 @@ export default function UploadFile({
         {t("connectors.upload.or-submit-link")}
       </div>
       <form onSubmit={handleSendLink} className="flex gap-x-2">
-        <input
+        <SafTextField
           disabled={fetchingUrl}
           name="link"
           type="url"
-          className="border-none disabled:bg-theme-settings-input-bg disabled:text-theme-settings-input-placeholder bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-3/4 p-2.5"
           placeholder={t("connectors.upload.placeholder-link")}
           autoComplete="off"
+          className="w-3/4"
         />
-        <button
+        <SafButton
           disabled={fetchingUrl}
           type="submit"
-          className="disabled:bg-white/20 disabled:text-slate-300 disabled:border-slate-400 disabled:cursor-wait bg bg-transparent hover:bg-slate-200 hover:text-slate-800 w-auto border border-white light:border-theme-modal-border text-sm text-white p-2.5 rounded-lg"
+          appearance="primary"
+          layout="block"
+          className="w-56"
+
         >
           {fetchingUrl
             ? t("connectors.upload.fetching")
             : t("connectors.upload.fetch-website")}
-        </button>
+        </SafButton>
       </form>
       <div className="mt-6 text-center text-white text-opacity-80 text-xs font-medium w-[560px]">
         {t("connectors.upload.privacy-notice")}

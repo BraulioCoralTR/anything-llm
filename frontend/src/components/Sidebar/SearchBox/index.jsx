@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Plus, MagnifyingGlass } from "@phosphor-icons/react";
+import { SafButton, SafIcon } from "@saffron/core-components/react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import paths from "@/utils/paths";
@@ -63,10 +63,11 @@ export default function SearchBox({ user, showNewWsModal }) {
           onFocus={(e) => e.target.select()}
           className="border-none w-full h-full rounded-lg bg-theme-sidebar-item-default pl-9 focus:pl-4 pr-1 placeholder:text-theme-settings-input-placeholder outline-none text-white search-input peer text-sm"
         />
-        <MagnifyingGlass
-          size={14}
+        <SafIcon
+          icon-name="magnifying-glass"
+          appearance="solid"
+          presentation="false"
           className="absolute left-3 top-1/2 transform -translate-y-1/2 text-theme-settings-input-placeholder peer-focus:invisible"
-          weight="bold"
           hidden={!!searchTerm}
         />
       </div>
@@ -194,14 +195,14 @@ function ShortWidthNewWorkspaceButton({ user, showNewWsModal }) {
 
   return (
     <>
-      <button
+      <SafButton
+        density="compact"
         data-tooltip-id="new-workspace-tooltip"
         data-tooltip-content={t("new-workspace.title")}
         onClick={showNewWsModal}
-        className="border-none flex items-center justify-center bg-white rounded-lg p-[8px] hover:bg-white/80 transition-all duration-300"
       >
-        <Plus size={16} weight="bold" className="text-black" />
-      </button>
+        <SafIcon icon-name="plus" appearance="solid" presentation="false" />
+      </SafButton>
       <Tooltip
         id="new-workspace-tooltip"
         place="top"

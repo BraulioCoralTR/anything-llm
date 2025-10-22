@@ -4,7 +4,12 @@ import { useTranslation } from "react-i18next";
 import showToast from "@/utils/toast";
 import pluralize from "pluralize";
 import { TagsInput } from "react-tag-input-component";
-import { Info, Warning } from "@phosphor-icons/react";
+import {
+  SafButton,
+  SafIcon,
+  SafTextField,
+  SafSelect,
+} from "@saffron/core-components/react";
 import { Tooltip } from "react-tooltip";
 
 const DEFAULT_BRANCHES = ["main", "master"];
@@ -76,10 +81,9 @@ export default function GithubOptions() {
                     {t("connectors.github.URL_explained")}
                   </p>
                 </div>
-                <input
+                <SafTextField
                   type="url"
                   name="repo"
-                  className="border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5"
                   placeholder="https://github.com/Mintplex-Labs/anything-llm"
                   required={true}
                   autoComplete="off"
@@ -105,10 +109,9 @@ export default function GithubOptions() {
                     {t("connectors.github.token_explained")}
                   </p>
                 </div>
-                <input
+                <SafTextField
                   type="text"
                   name="accessToken"
-                  className="border-none bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder text-sm rounded-lg focus:outline-primary-button active:outline-primary-button outline-none block w-full p-2.5"
                   placeholder="github_pat_1234_abcdefg"
                   required={false}
                   autoComplete="off"
@@ -134,7 +137,7 @@ export default function GithubOptions() {
                   {t("connectors.github.git_ignore")}
                 </p>
               </div>
-              <TagsInput
+              <SafTextField
                 value={ignores}
                 onChange={setIgnores}
                 name="ignores"
@@ -150,13 +153,14 @@ export default function GithubOptions() {
 
           <div className="flex flex-col gap-y-2 w-full pr-10">
             <PATAlert accessToken={accessToken} />
-            <button
+            <SafButton
               type="submit"
+              apparence="primary"
               disabled={loading}
-              className="mt-2 w-full justify-center border-none px-4 py-2 rounded-lg text-dark-text light:text-white text-sm font-bold items-center flex gap-x-2 bg-theme-home-button-primary hover:bg-theme-home-button-primary-hover disabled:bg-theme-home-button-primary-hover disabled:cursor-not-allowed"
+              layout="block"
             >
               {loading ? "Collecting files..." : "Submit"}
-            </button>
+            </SafButton>
             {loading && (
               <p className="text-xs text-white/50">
                 {t("connectors.github.task_explained")}
@@ -202,15 +206,11 @@ function GitHubBranchSelection({ repo, accessToken }) {
             {t("connectors.github.branch")}
           </p>
         </div>
-        <select
-          name="branch"
-          required={true}
-          className="border-none bg-theme-settings-input-bg border-gray-500 text-white focus:outline-primary-button active:outline-primary-button outline-none text-sm rounded-lg block w-full p-2.5"
-        >
+        <SafSelect name="branch" required={true}>
           <option disabled={true} selected={true}>
             {t("connectors.github.branch_loading")}
           </option>
-        </select>
+        </SafSelect>
       </div>
     );
   }
@@ -223,11 +223,7 @@ function GitHubBranchSelection({ repo, accessToken }) {
           {t("connectors.github.branch_explained")}
         </p>
       </div>
-      <select
-        name="branch"
-        required={true}
-        className="border-none bg-theme-settings-input-bg border-gray-500 text-white focus:outline-primary-button active:outline-primary-button outline-none text-sm rounded-lg block w-full p-2.5"
-      >
+      <SafSelect name="branch" required={true}>
         {allBranches.map((branch) => {
           return (
             <option key={branch} value={branch}>
@@ -235,7 +231,7 @@ function GitHubBranchSelection({ repo, accessToken }) {
             </option>
           );
         })}
-      </select>
+      </SafSelect>
     </div>
   );
 }
@@ -246,7 +242,7 @@ function PATAlert({ accessToken }) {
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-x-2 text-white mb-4 bg-blue-800/30 w-fit rounded-lg px-4 py-2">
       <div className="gap-x-2 flex items-center">
-        <Info className="shrink-0" size={25} />
+        <SafIcon iconName="info-circle" className="shrink-0" size={20} />
         <p className="text-sm">
           <span
             dangerouslySetInnerHTML={{
@@ -277,7 +273,8 @@ function PATTooltip({ accessToken }) {
   return (
     <>
       {!accessToken && (
-        <Warning
+        <SafIcon
+          iconName="exclamation-triangle"
           size={14}
           className="ml-1 text-orange-500 cursor-pointer"
           data-tooltip-id="access-token-tooltip"

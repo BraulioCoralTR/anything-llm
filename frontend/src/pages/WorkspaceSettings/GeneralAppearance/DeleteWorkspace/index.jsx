@@ -4,6 +4,7 @@ import Workspace from "@/models/workspace";
 import paths from "@/utils/paths";
 import { useTranslation } from "react-i18next";
 import showToast from "@/utils/toast";
+import { SafButton } from "@saffron/core-components/react";
 
 export default function DeleteWorkspace({ workspace }) {
   const { slug } = useParams();
@@ -38,14 +39,14 @@ export default function DeleteWorkspace({ workspace }) {
       <p className="text-theme-text-secondary text-xs font-medium py-1.5">
         {t("general.delete.description")}
       </p>
-      <button
+      <SafButton
         disabled={deleting}
         onClick={deleteWorkspace}
         type="button"
-        className="w-60 mt-4 transition-all duration-300 border border-transparent rounded-lg whitespace-nowrap text-sm px-5 py-2.5 focus:z-10 bg-red-500/25 text-red-200 light:text-red-500 hover:light:text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-red-600 disabled:bg-red-600 disabled:text-red-200 disabled:animate-pulse"
+        appearance="primary"
       >
         {deleting ? t("general.delete.deleting") : t("general.delete.delete")}
-      </button>
+      </SafButton>
     </div>
   );
 }

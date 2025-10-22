@@ -4,7 +4,11 @@ import { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import FolderRow from "./FolderRow";
 import System from "@/models/system";
-import { MagnifyingGlass, Plus, Trash } from "@phosphor-icons/react";
+import {
+  SafButton,
+  SafIcon,
+  SafSearchField,
+} from "@saffron/core-components/react";
 import Document from "@/models/document";
 import showToast from "@/utils/toast";
 import FolderSelectionPopup from "./FolderSelectionPopup";
@@ -202,31 +206,27 @@ function Directory({
               {t("connectors.directory.my-documents")}
             </h3>
             <div className="relative">
-              <input
-                type="search"
+              <SafSearchField
                 placeholder={t("connectors.directory.search-document")}
                 onChange={handleSearch}
-                className="border-none search-input bg-theme-settings-input-bg text-white placeholder:text-theme-settings-input-placeholder focus:outline-primary-button active:outline-primary-button outline-none text-sm rounded-lg pl-9 pr-2.5 py-2 w-[250px] h-[32px] light:border-theme-modal-border light:border"
-              />
-              <MagnifyingGlass
-                size={14}
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white"
-                weight="bold"
+                className="w-[250px] h-[32px]"
               />
             </div>
-            <button
-              className="border-none flex items-center gap-x-2 cursor-pointer px-[14px] py-[7px] -mr-[14px] rounded-lg hover:bg-theme-sidebar-subitem-hover z-20 relative"
-              onClick={openFolderModal}
-            >
-              <Plus
-                size={18}
-                weight="bold"
-                className="text-theme-text-primary light:text-[#0ba5ec]"
-              />
-              <div className="text-theme-text-primary light:text-[#0ba5ec] text-xs font-bold leading-[18px]">
+            <div className="relative">
+              <SafButton
+                appearance="primary"
+                onClick={openFolderModal}
+                className="h-[32px]"
+              >
+                <SafIcon
+                  slot="start"
+                  icon-name="plus"
+                  appearance="solid"
+                  presentation="false"
+                />
                 {t("connectors.directory.new-folder")}
-              </div>
-            </button>
+              </SafButton>
+            </div>
           </div>
 
           <div className="relative w-[560px] h-[310px] bg-theme-settings-input-bg rounded-2xl overflow-hidden border border-theme-modal-border">
@@ -272,23 +272,23 @@ function Directory({
               <div className="absolute bottom-[12px] left-0 right-0 flex justify-center pointer-events-none">
                 <div className="mx-auto bg-white/40 light:bg-white rounded-lg py-1 px-2 pointer-events-auto light:shadow-lg">
                   <div className="flex flex-row items-center gap-x-2">
-                    <button
+                    <SafButton
                       onClick={moveToWorkspace}
                       onMouseEnter={() => setHighlightWorkspace(true)}
                       onMouseLeave={() => setHighlightWorkspace(false)}
                       className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[30px] px-2.5 rounded-lg hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white"
                     >
                       {t("connectors.directory.move-workspace")}
-                    </button>
+                    </SafButton>
                     <div className="relative">
-                      <button
+                      <SafButton
                         onClick={() =>
                           setShowFolderSelection(!showFolderSelection)
                         }
                         className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[32px] w-[32px] rounded-lg text-dark-text hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white flex justify-center items-center group"
                       >
                         <MoveToFolderIcon className="text-dark-text light:text-[#026AA2] group-hover:text-white" />
-                      </button>
+                      </SafButton>
                       {showFolderSelection && (
                         <FolderSelectionPopup
                           folders={files.items.filter(
@@ -299,12 +299,16 @@ function Directory({
                         />
                       )}
                     </div>
-                    <button
+                    <SafButton
                       onClick={deleteFiles}
                       className="border-none text-sm font-semibold bg-white light:bg-[#E0F2FE] h-[32px] w-[32px] rounded-lg text-dark-text hover:bg-neutral-800/80 hover:text-white light:text-[#026AA2] light:hover:bg-[#026AA2] light:hover:text-white flex justify-center items-center"
                     >
-                      <Trash size={18} weight="bold" />
-                    </button>
+                      <SafIcon
+                        icon-name="trash"
+                        appearance="solid"
+                        presentation="false"
+                      />
+                    </SafButton>
                   </div>
                 </div>
               </div>
